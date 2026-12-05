@@ -1,0 +1,219 @@
+/* Футуристичные цвета: чёрный фон, синий и неоново-фиолетовый со свечением. */
+:root {
+  --fon: #05060d;
+  --panel: #0b1024;
+  --kartochka: #070a18;
+  --tekst: #d6dcff;
+  --tusklyy: #8a93c7;
+  --siniy: #3fa9ff;
+  --fiolet: #b14dff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fon);
+  color: var(--tekst);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+/* ---------- Шапка и кнопки вкладок ---------- */
+
+.shapka {
+  text-align: center;
+  padding: 40px 16px 8px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  color: var(--siniy);
+  text-shadow: 0 0 12px var(--siniy);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+}
+
+.tusklo { color: var(--tusklyy); }
+
+.knopki-vkladok {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.knopka-vkladki {
+  padding: 10px 28px;
+  border: 2px solid var(--fiolet);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tekst);
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: box-shadow 0.3s, background 0.3s;
+}
+
+.knopka-vkladki:hover { box-shadow: 0 0 14px var(--fiolet); }
+
+.knopka-vkladki.vybrana {
+  background: var(--fiolet);
+  color: #fff;
+  box-shadow: 0 0 18px var(--fiolet);
+}
+
+/* ---------- Плавная смена вкладок ----------
+   Старая вкладка за 0,25 с становится прозрачной и уезжает вниз,
+   потом новая за 0,25 с проявляется. Вместе — полсекунды. */
+
+.vkladka {
+  display: none;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.vkladka.aktivnaya { display: block; }
+
+.vkladka.vidna {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Карточки тем во всю ширину экрана ---------- */
+
+.tema {
+  min-height: 60vh;
+  margin: 0 16px 32px;
+  padding: 32px clamp(16px, 4vw, 48px);
+  background: var(--panel);
+  border: 1px solid var(--siniy);
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(63, 169, 255, 0.25), inset 0 0 40px rgba(177, 77, 255, 0.08);
+}
+
+.tema h2 {
+  margin-top: 0;
+  color: var(--fiolet);
+  text-shadow: 0 0 10px var(--fiolet);
+  font-size: 1.8rem;
+}
+
+.tema-opisanie {
+  max-width: 60ch;
+  color: var(--tusklyy);
+  font-size: 1.1rem;
+}
+
+.setka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.setka-shirokaya { grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); }
+
+.formula,
+.simulyaciya,
+.kartochka {
+  padding: 20px;
+  background: var(--kartochka);
+  border: 1px solid rgba(63, 169, 255, 0.4);
+  border-radius: 12px;
+}
+
+.formula h3,
+.simulyaciya h3,
+.kartochka h3 {
+  margin-top: 0;
+  color: var(--siniy);
+}
+
+/* ---------- Формулы ---------- */
+
+.zapis {
+  padding: 12px;
+  border: 1px dashed var(--fiolet);
+  border-radius: 8px;
+  color: #fff;
+  text-shadow: 0 0 10px var(--fiolet);
+  text-align: center;
+  font-family: "Cambria Math", "Times New Roman", serif;
+  font-size: 1.5rem;
+}
+
+.bukvy { padding-left: 20px; }
+
+.bukvy b,
+.vyvod b { color: var(--fiolet); }
+
+/* ---------- Симуляции ---------- */
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #03040a;
+  border: 1px solid rgba(177, 77, 255, 0.4);
+  border-radius: 8px;
+}
+
+.simulyaciya label {
+  display: block;
+  margin: 14px 0 4px;
+}
+
+input[type="range"] {
+  display: block;
+  width: 100%;
+  accent-color: var(--fiolet);
+}
+
+select {
+  margin-left: 8px;
+  padding: 4px 8px;
+  background: var(--kartochka);
+  color: var(--tekst);
+  border: 1px solid var(--fiolet);
+  border-radius: 6px;
+  font: inherit;
+}
+
+output {
+  color: #fff;
+  font-weight: bold;
+}
+
+.formula-zhivaya {
+  padding: 10px 14px;
+  background: rgba(177, 77, 255, 0.12);
+  border-left: 3px solid var(--fiolet);
+  border-radius: 8px;
+  color: #fff;
+  font-family: "Cambria Math", "Times New Roman", serif;
+  font-size: 1.15rem;
+}
+
+.podskazka {
+  margin: 4px 0;
+  color: var(--tusklyy);
+  font-size: 0.9rem;
+}
+
+/* ---------- Разделы внизу страницы ---------- */
+
+.niz {
+  min-height: 0;
+  border-color: var(--fiolet);
+}
+
+.niz p { max-width: 75ch; }
+
+.gody {
+  margin-top: -8px;
+  color: var(--tusklyy);
+  font-size: 0.9rem;
+}

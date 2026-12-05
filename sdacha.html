@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сдача работы · syas456</title>
+<style>
+  /* Одна тема на всю деку. У слайдов о сайтах меняется только цвет акцента. */
+  :root { --fon: #0e1220; --fon2: #1a2140; --list: #1b2136; --kray: #2c3454; --tekst: #eef0f8; --tihiy: #9aa3c0; --akcent: #7fb4ff; --da: #6fdc9a; --zhelt: #ffcf70; --net: #ff8a8a; }
+  .akcent-igry { --akcent: #4fd8e8; }
+  .akcent-svitok { --akcent: #e3b877; }
+  .akcent-fizika { --akcent: #a98bff; }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--fon); color: var(--tekst); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+  /* Лента слайдов: слайды стоят в ряд, пальцем листаются сами, каждый встаёт ровно в экран */
+  .slaydy { display: flex; height: 100vh; height: 100dvh; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .slayd { flex: 0 0 100%; scroll-snap-align: start; overflow-y: auto; display: flex; padding: 36px 20px 104px;
+    background: radial-gradient(circle at 15% 0%, var(--fon2) 0%, var(--fon) 55%); }
+  /* margin: auto ставит короткий слайд по центру экрана, а длинный начинает сверху */
+  .slayd > div { width: 100%; max-width: 46rem; margin: auto; }
+
+  /* Текст */
+  .metka { margin: 0 0 8px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--akcent); }
+  h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.15; margin: 0 0 16px; }
+  h2 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); line-height: 1.2; margin: 0 0 18px; }
+  h1::after, h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 12px; border-radius: 2px; background: var(--akcent); }
+  h3 { font-size: 1rem; margin: 22px 0 8px; color: var(--akcent); }
+  p { margin: 0 0 12px; }
+  a { color: var(--akcent); overflow-wrap: anywhere; }
+  ul, ol { padding-left: 1.3rem; }
+  li { margin-bottom: 8px; }
+  li::marker { color: var(--akcent); }
+  .tihiy { color: var(--tihiy); }
+  .nik { font-size: 1.3rem; }
+
+  /* Ссылка-кнопка */
+  .knopki { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+  .knopka { display: inline-block; padding: 10px 18px; border: 1px solid var(--akcent); border-radius: 999px; text-decoration: none; }
+  .knopka:hover { background: var(--akcent); color: var(--fon); }
+
+  /* Карточки на слайде «Что сделано»: на широком экране в два столбца */
+  .setka { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kartochka { background: var(--list); border: 1px solid var(--kray); border-top: 3px solid var(--akcent); border-radius: 12px; padding: 14px 16px; }
+  .kartochka h3 { margin-top: 0; }
+  .kartochka p { margin: 0; }
+
+  /* Цитата из файла репозитория: текст дословный, поэтому длинные слова разрешено переносить */
+  .citata { background: var(--list); border-left: 4px solid var(--akcent); border-radius: 8px; padding: 10px 14px; margin: 0 0 10px; overflow-wrap: anywhere; }
+  .vyvod { font-family: ui-monospace, Consolas, monospace; font-size: .9rem; }
+  .da { color: var(--da); border-left-color: var(--da); }
+  .net { color: var(--net); border-left-color: var(--net); }
+
+  /* Картинки сайтов: у всех трёх одна и та же рамка */
+  .ikonki, .kartiny, .kosmos { margin: 0 0 18px; background: var(--list); border: 1px solid var(--kray); border-radius: 12px; }
+  .ikonki { display: flex; flex-wrap: wrap; gap: 14px; padding: 14px; }
+  .ikonki img { width: 52px; height: 52px; }
+  .kartiny { display: flex; flex-wrap: wrap; gap: 14px; padding: 14px; }
+  .kartiny figure { margin: 0; flex: 1 1 140px; }
+  .kartiny img { display: block; width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
+  .kartiny figcaption { font-size: .82rem; color: var(--tihiy); margin-top: 6px; }
+
+  /* Ракета летит слева направо по полоске со звёздами, пламя мигает */
+  .kosmos { position: relative; height: 110px; overflow: hidden; }
+  .zvezda { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--tekst); }
+  .raketa { position: absolute; top: 30px; left: -90px; width: 90px; height: 50px; animation: polet 7s linear infinite; }
+  .plamya { animation: ogon .15s linear infinite alternate; }
+  @keyframes polet {
+    0%   { left: -90px; top: 45px; }
+    50%  { top: 20px; }
+    100% { left: 100%; top: 45px; }
+  }
+  @keyframes ogon {
+    from { opacity: 1; }
+    to   { opacity: .4; }
+  }
+
+  /* Список занятий: что есть и чего нет */
+  .zanyatiya { list-style: none; padding: 0; }
+  .zanyatiya li { background: var(--list); border-left: 4px solid var(--da); border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; }
+  .zanyatiya li.chast { border-left-color: var(--zhelt); }
+  .zanyatiya li.pusto { border-left-color: var(--net); }
+  .zanyatiya b { display: block; margin-bottom: 4px; }
+  .zanyatiya p { margin: 0 0 4px; }
+  .data { font-weight: normal; font-size: .85rem; color: var(--tihiy); margin-left: 6px; }
+  .est { color: var(--da); font-weight: bold; }
+  .netu { color: var(--net); font-weight: bold; }
+
+  /* Полоска вверху: насколько далеко пролистана дека */
+  .polosa { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: var(--kray); }
+  .polosa div { height: 100%; width: 0; background: var(--akcent); transition: width .3s; }
+
+  /* Низ экрана: стрелки, точки слайдов и номер */
+  .niz { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 14px; padding: 12px; background: var(--fon); border-top: 1px solid var(--kray); }
+  .strelka { width: 44px; height: 44px; font-size: 1.5rem; line-height: 1; cursor: pointer; background: var(--list); color: var(--tekst); border: 1px solid var(--kray); border-radius: 50%; }
+  .strelka:hover { border-color: var(--akcent); color: var(--akcent); }
+  .tochki { display: flex; gap: 8px; }
+  .tochka { width: 10px; height: 10px; padding: 0; cursor: pointer; border: 0; border-radius: 50%; background: var(--kray); }
+  .tochka.tekushaya { background: var(--akcent); }
+  .schet { min-width: 3.5rem; text-align: center; font-size: .9rem; color: var(--tihiy); }
+</style>
+</head>
+<body>
+
+<main class="slaydy">
+
+  <!-- Слайд 1. Кто сдаёт и где лежит работа -->
+  <section class="slayd">
+    <div>
+      <p class="metka">AI Bootcamp · занятие 8</p>
+      <h1>Сдача работы на курсе AI Bootcamp</h1>
+      <p class="nik">Ник: <b>syas456</b></p>
+      <p class="tihiy">Текст набирает ИИ. Что в нём должно быть — моё задание. Что в нём правда — моя проверка.</p>
+      <div class="knopki">
+        <a class="knopka" href="https://paksv84.github.io/game_history/">Сайт об играх</a>
+        <a class="knopka" href="https://paksv84.github.io/game_history/tretyakovka/">Сайт о Третьяковке</a>
+        <a class="knopka" href="https://paksv84.github.io/game_history/fizika/">Сайт о физике</a>
+        <a class="knopka" href="https://github.com/paksv84/game_history">Репозиторий на GitHub</a>
+      </div>
+      <p class="tihiy">Листать: стрелки на клавиатуре, кнопки и точки внизу или пальцем.</p>
+    </div>
+  </section>
+
+  <!-- Слайд 2. Что сделано за курс: коротко -->
+  <section class="slayd">
+    <div>
+      <p class="metka">Обзор</p>
+      <h2>Что сделано за курс</h2>
+      <div class="setka">
+      <div class="kartochka">
+        <h3>Сайт «История видеоигр»</h3>
+        <p>4 страницы: главная, «Технологии», «История», «Важные люди».</p>
+      </div>
+      <div class="kartochka">
+        <h3>Сайт «Тайны Третьяковской галереи»</h3>
+        <p>4 страницы в стиле старинных записей: свитки, картины, паучок.</p>
+      </div>
+      <div class="kartochka">
+        <h3>Сайт «Физика: формулы и симуляции»</h3>
+        <p>15 формул с выводом и 6 симуляций с ползунками.</p>
+      </div>
+      <div class="kartochka">
+        <h3>Своя проверка ./check.sh</h3>
+        <p>Читает файлы и отвечает ДА или НЕТ по каждому предикату.</p>
+      </div>
+      </div>
+      <p class="tihiy">Каждый сайт начинался с задания и предикатов. Код набирал ИИ, принимал или возвращал работу я.</p>
+    </div>
+  </section>
+
+  <!-- Слайд 3. Сайт «История видеоигр», задание 1 -->
+  <section class="slayd akcent-igry">
+    <div>
+      <p class="metka">Занятие 1 · сайт</p>
+      <h2>Сайт «История видеоигр»</h2>
+      <p><a class="knopka" href="https://paksv84.github.io/game_history/">Открыть сайт</a></p>
+      <div class="ikonki">
+        <img src="img/01-invader.svg" alt="">
+        <img src="img/02-ghost.svg" alt="">
+        <img src="img/04-heart.svg" alt="">
+        <img src="img/05-mushroom.svg" alt="">
+        <img src="img/08-gamepad.svg" alt="">
+        <img src="img/10-tetris.svg" alt="">
+      </div>
+      <ul>
+        <li>На главной карусель из трёх карточек: «Технологии», «История», «Важные люди». Листается стрелками.</li>
+        <li>Фон меняется сам: 10 пиксельных картинок, каждая по 5 секунд.</li>
+        <li>Раздел «А вы знали?» — 4 истории, например «Игру закопали в пустыне».</li>
+        <li>«Технологии» — 6 разделов: от видеокарты до виртуальной реальности.</li>
+        <li>«История» — 7 разделов: от Tennis for Two 1958 года до онлайна и смартфонов.</li>
+        <li>«Важные люди» — 7 человек, среди них Алексей Пажитнов и Сигэру Миямото.</li>
+        <li>У каждого раздела своя картинка: 24 рисунка SVG в папке img.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Слайд 4. Сайт о Третьяковке: что на нём есть -->
+  <section class="slayd akcent-svitok">
+    <div>
+      <p class="metka">Занятие 2 · сайт</p>
+      <h2>Сайт «Тайны Третьяковской галереи»</h2>
+      <p><a class="knopka" href="https://paksv84.github.io/game_history/tretyakovka/">Открыть сайт</a></p>
+      <div class="kartiny">
+        <figure>
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Archip_Iwanowitsch_Kuindshi_005.jpg/960px-Archip_Iwanowitsch_Kuindshi_005.jpg" alt="Архип Куинджи, «Берёзовая роща»">
+          <figcaption>Архип Куинджи, «Берёзовая роща»</figcaption>
+        </figure>
+        <figure>
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Shishkin%2C_Ivan_-_Morning_in_a_Pine_Forest.jpg/960px-Shishkin%2C_Ivan_-_Morning_in_a_Pine_Forest.jpg" alt="Иван Шишкин и Константин Савицкий, «Утро в сосновом лесу»">
+          <figcaption>Иван Шишкин и Константин Савицкий, «Утро в сосновом лесу»</figcaption>
+        </figure>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/66/Surikov_Avtoportret_1913.jpg" alt="Василий Суриков, автопортрет">
+          <figcaption>Василий Суриков, автопортрет</figcaption>
+        </figure>
+      </div>
+      <ul>
+        <li>Стиль старинных записей: пергамент, коричневые чернила, рукописный шрифт.</li>
+        <li>На главной три свитка с деревянными валиками. Свиток разворачивается и сворачивается за секунду.</li>
+        <li>«Технология рисования» — 6 приёмов живописи, у каждого картина-пример.</li>
+        <li>«Особенности» — 8 историй создания картин.</li>
+        <li>«Художники» — 8 художников с портретами.</li>
+        <li>Нажимаешь на картину — она открывается крупно на тёмном фоне.</li>
+        <li>По краю экрана бегает чернильный паучок. Каждый забег случайный.</li>
+      </ul>
+      <p class="tihiy">На следующих двух слайдах — задание для этого сайта и возврат из-за паучка.</p>
+    </div>
+  </section>
+
+  <!-- Слайд 5. Задание 2 про Третьяковку целиком. Все цитаты — из zadanie-2.md -->
+  <section class="slayd akcent-svitok">
+    <div>
+      <p class="metka">Занятие 2 · задание</p>
+      <h2>Задание 2: сайт о Третьяковке</h2>
+      <p class="tihiy">Цитаты из файла <a href="https://github.com/paksv84/game_history/blob/main/zadanie-2.md">zadanie-2.md</a>, дословно, с моими опечатками.</p>
+
+      <h3>Хочу</h3>
+      <p class="citata" data-iz="zadanie-2.md">страницу,где говорится о интересных картинах третьяковской галереи,об их авторах и их интересных историях создания картин,чтобы люди могли понимать о кем идет речь и в чем техника рисования</p>
+
+      <h3>Предикаты</h3>
+      <p class="citata" data-iz="zadanie-2.md">1.На странице есть несколько заголовков:Технология рисования,Особенности,Художники.</p>
+      <p class="citata" data-iz="zadanie-2.md">2.на каждый из заголвков можно нажать и он перенесет его на другую страницу ,в которой ест вся информация о той или иной теме(по выбору).</p>
+      <p class="citata" data-iz="zadanie-2.md">3.Дизайн в стиле старых записей типо давинчи и там должно быть нексолко свитков которые можно листать, на все три темы,где стрелочками можно менят тему в которой ест инфрмация о темах в сфитках,а также на карточках под основной темой написано что-то вродездесь вы узнаете о людях/технологиях и тд.</p>
+
+      <h3>Уточнение: хочу</h3>
+      <p class="citata" data-iz="zadanie-2.md">чтобы сайт был живее: картины можно рассмотреть поближе, а свиток разворачивается и сворачивается как настоящий.</p>
+
+      <h3>Уточнение: предикаты</h3>
+      <p class="citata" data-iz="zadanie-2.md">1. Если нажать на любую картину (на главной или на странице темы), она открывается крупно поверх страницы на тёмном фоне. Закрыть её можно крестиком, щелчком по фону или клавишей Esc. Когда наводишь на картину мышь, она чуть увеличивается.</p>
+      <p class="citata" data-iz="zadanie-2.md">2. Если нажать «Развернуть свиток», нижний валик плавно (примерно за секунду) уезжает вниз, и текст открывается по мере того, как разворачивается свиток. Если нажать ещё раз, свиток так же плавно сворачивается обратно.</p>
+      <p class="citata" data-iz="zadanie-2.md">3. Когда листаешь страницу темы вниз, каждый раздел плавно появляется, выезжая снизу, а не стоит на месте с самого начала.</p>
+      <p class="citata" data-iz="zadanie-2.md">4.нкжна анимация разворачивания свитков, приближение картин, может добавь там анимацию типо паутинки или же паучка типо старые записи, чтоб сайт был более обагощен дизайном, анимацией и функционалом</p>
+      <p class="citata" data-iz="zadanie-2.md">Уточнено по ответам на вопросы ИИ:</p>
+      <p class="citata" data-iz="zadanie-2.md">на главной странице примерно раз в 10 секунд по краю экрана (сверху или снизу) перебегает маленький паучок, нарисованный как чернилами, перебирает лапками, останавливается и прячется за краем. Он не мешает нажимать на свитки и стрелки. На страницах тем паучка нет.</p>
+      <p class="citata" data-iz="zadanie-2.md">4а. Паучок выбегает со случайного края экрана (сверху, снизу, слева или справа) и бежит рывками: замирает, иногда сдаёт назад или разворачивается, меняет скорость. Если посмотреть три забега подряд, все три разные: другой край или другие остановки.</p>
+    </div>
+  </section>
+
+  <!-- Слайд 6. Возврат по предикату 4. Все цитаты — из zapis-2.md -->
+  <section class="slayd akcent-svitok">
+    <div>
+      <p class="metka">Занятие 3 · возврат</p>
+      <h2>Возврат: паучок бегал по одному маршруту</h2>
+      <p class="tihiy">Цитаты из файла <a href="https://github.com/paksv84/game_history/blob/main/zapis-2.md">zapis-2.md</a>, дословно.</p>
+
+      <h3>Что было не так</h3>
+      <p class="citata" data-iz="zapis-2.md">по предикату 4. Паучок бегал всегда по одному и тому же маршруту, а нужно, чтобы бегал хаотичнее. Для этого добавили предикат 4а, после доработки он выполнен.</p>
+
+      <h3>Что переделали</h3>
+      <p class="citata" data-iz="zapis-2.md">Возврат по предикату 4 («должен бегать хаотичней»): добавлен предикат 4а и файл `tretyakovka/pauk.js`. Теперь каждый забег выбирается случайно: край экрана, скорость, остановки, шаги назад и развороты. Лапки шевелятся только во время бега. Старый повторяющийся маршрут из `style.css` убран.</p>
+
+      <h3>Строка предиката 4 в таблице проверки</h3>
+      <p class="citata" data-iz="zapis-2.md">НЕТ → вернул, после доработки ДА</p>
+
+      <h3>Принял или вернул</h3>
+      <p class="citata" data-iz="zapis-2.md">сначала вернул по предикату 4, после доработки принял.</p>
+    </div>
+  </section>
+
+  <!-- Слайд 7. Сайт о физике, задание 4 -->
+  <section class="slayd akcent-fizika">
+    <div>
+      <p class="metka">Занятие 4 · сайт</p>
+      <h2>Сайт «Физика: формулы и симуляции»</h2>
+      <p><a class="knopka" href="https://paksv84.github.io/game_history/fizika/">Открыть сайт</a></p>
+      <div class="kosmos">
+        <span class="zvezda" style="left: 8%; top: 20%"></span>
+        <span class="zvezda" style="left: 22%; top: 70%"></span>
+        <span class="zvezda" style="left: 37%; top: 35%"></span>
+        <span class="zvezda" style="left: 55%; top: 80%"></span>
+        <span class="zvezda" style="left: 68%; top: 15%"></span>
+        <span class="zvezda" style="left: 83%; top: 55%"></span>
+        <span class="zvezda" style="left: 94%; top: 28%"></span>
+        <!-- Ракета нарисована фигурами SVG: пламя, корпус, нос, два крыла, окно -->
+        <svg class="raketa" viewBox="0 0 90 50" aria-hidden="true">
+          <polygon class="plamya" points="22,18 0,25 22,32" fill="#ffcf70"/>
+          <rect x="22" y="15" width="40" height="20" rx="4" fill="#eef0f8"/>
+          <polygon points="62,15 88,25 62,35" fill="#a98bff"/>
+          <polygon points="24,15 38,15 24,2" fill="#a98bff"/>
+          <polygon points="24,35 38,35 24,48" fill="#a98bff"/>
+          <circle cx="50" cy="25" r="5" fill="#0e1220" stroke="#a98bff" stroke-width="2"/>
+        </svg>
+      </div>
+      <ul>
+        <li>Чёрный фон, синие и неоново-фиолетовые заголовки со свечением.</li>
+        <li>Две вкладки: «Формулы» и «Симуляции».</li>
+        <li>15 формул в четырёх темах: динамика, колебания и тяготение, гидро- и аэродинамика, немного квантовой физики.</li>
+        <li>У каждой формулы: что значит каждая буква, единицы измерения и вывод.</li>
+        <li>6 симуляций: машина и трение, бросок под углом, маятник, сила Архимеда, подъёмная сила крыла, фотоэффект.</li>
+        <li>В симуляции двигаешь ползунок — объект ведёт себя по-другому, а формула показывает текущие числа.</li>
+        <li>Внизу: «Что такое физика», 7 учёных и 4 фильма, среди них «Интерстеллар» и гравитационный манёвр.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Слайд 8. Своя проверка и поломка, которую она поймала. Все цитаты — из zapis-8.md -->
+  <section class="slayd">
+    <div>
+      <p class="metka">Занятия 4 и 8 · проверка</p>
+      <h2>Проверка, которая поймала поломку</h2>
+      <p><b>./check.sh</b> — моя проверка. Она читает файлы сайта и по каждому предикату печатает ДА или НЕТ, а под НЕТ пишет причину. Сейчас в ней 4 строки для сайта о физике и 3 строки для этой деки. Кнопки она не нажимает — это я смотрю глазами.</p>
+      <p>Из деки убрали ссылку на репозиторий и запустили <b>./check.sh</b>. Проверка ответила НЕТ и назвала причину. Файл вернули — проверка снова ответила ДА.</p>
+      <p class="tihiy">Цитаты из файла <a href="https://github.com/paksv84/game_history/blob/main/zapis-8.md">zapis-8.md</a>, дословно.</p>
+
+      <h3>На деке без ссылки на репозиторий</h3>
+      <p class="citata vyvod net" data-iz="zapis-8.md">[ НЕТ ] Задание 8: в деке есть ссылка на репозиторий</p>
+      <p class="citata vyvod net" data-iz="zapis-8.md">-> в sdacha.html нет ссылки href на репозиторий (адрес на github.com)</p>
+
+      <h3>После возврата файла</h3>
+      <p class="citata vyvod da" data-iz="zapis-8.md">[ ДА  ] Задание 8: в деке есть ссылка на репозиторий</p>
+    </div>
+  </section>
+
+  <!-- Слайд 9. Восемь занятий курса: что есть и чего нет -->
+  <section class="slayd">
+    <div>
+      <p class="metka">Честно</p>
+      <h2>Восемь занятий: что есть и чего нет</h2>
+      <p class="tihiy">Полоска слева: зелёная — сделано, жёлтая — сделано частично, красная — нет.</p>
+      <ul class="zanyatiya">
+        <li>
+          <b>1 · Первая поставка <span class="data">24.10.2026</span></b>
+          <p><span class="est">Есть:</span> zadanie-1.md — задание и два уточнения, всего 10 предикатов. Сайт «История видеоигр»: 4 страницы и 24 рисунка SVG, три коммита за один день. zapis-1.md — работа принята. Запись заполнена позже, 05.12.2026.</p>
+        </li>
+        <li>
+          <b>2 · Требования: что значит «сделано» <span class="data">31.10.2026</span></b>
+          <p><span class="est">Есть:</span> zadanie-2.md — 3 предиката и уточнение. Сайт о Третьяковке: 7 файлов в папке tretyakovka. zapis-2.md — по всем предикатам ДА, работа принята.</p>
+        </li>
+        <li class="chast">
+          <b>3 · Возврат: работа не принята <span class="data">31.10.2026</span></b>
+          <p><span class="est">Есть:</span> возврат сделан в тот же день, что и задание 2, и записан в zapis-2.md. Предикат 4 — НЕТ, паучок бегал по одному маршруту. Добавлен предикат 4а и файл pauk.js на 80 строк. После доработки — ДА.</p>
+          <p><span class="netu">Нет:</span> отдельных файлов zadanie-3.md и zapis-3.md.</p>
+        </li>
+        <li class="chast">
+          <b>4 · Своя проверка <span class="data">21.11.2026</span></b>
+          <p><span class="est">Есть:</span> zadanie-4.md — 4 предиката. Сайт о физике: 4 файла в папке fizika. Проверка ./check.sh — по строке на каждый предикат. Три строки отвечают ДА.</p>
+          <p><span class="netu">Нет:</span> предикат 4 отвечает НЕТ. Старая вкладка исчезает за 250 мс, новая появляется за 1,5 с — вместе 1750 мс, а в задании от 300 до 700. В zapis-4.md таблица ДА и НЕТ не заполнена.</p>
+        </li>
+        <li class="chast">
+          <b>5 · Проверка растёт вместе с сайтом <span class="data">28.11.2026</span></b>
+          <p><span class="est">Есть:</span> zadanie-5.md — 3 предиката и список из 7 новых строк проверки: 5 для сайта об играх и 2 для сайта о Третьяковке.</p>
+          <p><span class="netu">Нет:</span> в ./check.sh этих 7 строк нет, блоков «Задание 1» и «Задание 2» тоже. Файла zapis-5.md нет.</p>
+        </li>
+        <li class="chast">
+          <b>6 · Приёмка чужой работы <span class="data">28.11.2026</span></b>
+          <p><span class="est">Есть:</span> zadanie-6.md — 3 предиката для сайта о Третьяковке: строка поиска по картине и автору с выделением цветом, больше информации о картинах, перевод на английский.</p>
+          <p><span class="netu">Нет:</span> ни один из трёх предикатов не сделан: поиска и английского на сайте нет. Файла zapis-6.md нет.</p>
+        </li>
+        <li class="pusto">
+          <b>7 · Зелёная проверка и цена вопроса</b>
+          <p><span class="netu">Нет:</span> файлов zadanie-7.md и zapis-7.md, работы по этому занятию в репозитории нет.</p>
+        </li>
+        <li>
+          <b>8 · Сдача: показать и защитить <span class="data">05.12.2026</span></b>
+          <p><span class="est">Есть:</span> zadanie-8.md — 3 предиката. Эта дека: 10 слайдов, 19 дословных цитат из файлов. Раздел «Задание 8» в ./check.sh — три строки, все ДА. zapis-8.md с тремя выводами проверки.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Слайд 10. Пять строк о том, как устроена работа. Их пишет автор сам, не ИИ -->
+  <section class="slayd">
+    <div>
+      <p class="metka">Итог</p>
+      <h2>Как устроена работа</h2>
+      <ol>
+        <li>(моя строка 1 — напишу сам)</li>
+        <li>(моя строка 2 — напишу сам)</li>
+        <li>(моя строка 3 — напишу сам)</li>
+        <li>(моя строка 4 — напишу сам)</li>
+        <li>(моя строка 5 — напишу сам)</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<div class="polosa"><div id="polosa"></div></div>
+
+<nav class="niz">
+  <button type="button" class="strelka" id="nazad" aria-label="Предыдущий слайд">‹</button>
+  <div class="tochki" id="tochki"></div>
+  <button type="button" class="strelka" id="vpered" aria-label="Следующий слайд">›</button>
+  <span class="schet" id="schet"></span>
+</nav>
+
+<script>
+  const lenta = document.querySelector('.slaydy');
+  const vsego = document.querySelectorAll('.slayd').length;
+  const schet = document.getElementById('schet');
+  const polosa = document.getElementById('polosa');
+  const tochki = document.getElementById('tochki');
+
+  // Номер слайда на экране, считая с нуля.
+  function nomer() {
+    return Math.round(lenta.scrollLeft / lenta.clientWidth);
+  }
+
+  // Перейти к слайду с номером n. Меньше первого и больше последнего не уходим.
+  function pereyti(n) {
+    n = Math.max(0, Math.min(vsego - 1, n));
+    lenta.scrollTo({ left: n * lenta.clientWidth, behavior: 'smooth' });
+  }
+
+  // По одной точке на слайд. Нажал на точку — перешёл к её слайду.
+  for (let i = 0; i < vsego; i++) {
+    const tochka = document.createElement('button');
+    tochka.className = 'tochka';
+    tochka.setAttribute('aria-label', 'Слайд ' + (i + 1));
+    tochka.addEventListener('click', () => pereyti(i));
+    tochki.appendChild(tochka);
+  }
+
+  // Обновить номер «2 / 10», полоску вверху и яркую точку.
+  function pokazat() {
+    const n = nomer();
+    schet.textContent = (n + 1) + ' / ' + vsego;
+    polosa.style.width = ((n + 1) / vsego * 100) + '%';
+    for (let i = 0; i < vsego; i++) {
+      tochki.children[i].classList.toggle('tekushaya', i === n);
+    }
+  }
+
+  document.getElementById('nazad').addEventListener('click', () => pereyti(nomer() - 1));
+  document.getElementById('vpered').addEventListener('click', () => pereyti(nomer() + 1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); pereyti(nomer() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); pereyti(nomer() - 1); }
+    if (e.key === 'Home') { e.preventDefault(); pereyti(0); }
+    if (e.key === 'End') { e.preventDefault(); pereyti(vsego - 1); }
+  });
+  lenta.addEventListener('scroll', pokazat);
+  pokazat();
+</script>
+</body>
+</html>
