@@ -100,6 +100,10 @@
   .tochka { width: 10px; height: 10px; padding: 0; cursor: pointer; border: 0; border-radius: 50%; background: var(--kray); }
   .tochka.tekushaya { background: var(--akcent); }
   .schet { min-width: 3.5rem; text-align: center; font-size: .9rem; color: var(--tihiy); }
+  /* На телефоне двенадцать точек не помещаются в ряд — остаются стрелки и номер слайда */
+  @media (max-width: 560px) {
+    .tochki { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -354,7 +358,7 @@
         </li>
         <li>
           <b>8 · Сдача: показать и защитить <span class="data">05.12.2026</span></b>
-          <p><span class="est">Есть:</span> zadanie-8.md — 3 предиката. Эта дека: 10 слайдов, 19 дословных цитат из файлов. Раздел «Задание 8» в ./check.sh — три строки, все ДА. zapis-8.md — три вывода проверки, по трём предикатам ДА, работа принята.</p>
+          <p><span class="est">Есть:</span> zadanie-8.md — 3 предиката. Эта дека: 12 слайдов, 19 дословных цитат из файлов. Раздел «Задание 8» в ./check.sh — три строки, все ДА. zapis-8.md — три вывода проверки, по трём предикатам ДА, работа принята.</p>
         </li>
       </ul>
     </div>
@@ -372,6 +376,42 @@
         <li>По каждому предикату отвечаю ДА или НЕТ. Все ДА — принимаю. Хоть одно НЕТ — возвращаю и называю предикат.</li>
         <li>Итог заношу в запись и сохраняю коммитом в git. Идеи, которые не вошли в задание, уходят в potom.md.</li>
       </ol>
+    </div>
+  </section>
+
+  <!-- Слайд 11. Идеи, которые хочу сделать дальше -->
+  <section class="slayd">
+    <div>
+      <p class="metka">Дальше</p>
+      <h2>Идеи, которые хочу реализовать</h2>
+      <div class="kartochka">
+        <h3>Симуляция Arduino</h3>
+        <p>Страница, где можно собрать схему на плате Arduino и посмотреть, как она работает: построение и работа, как в симуляциях на сайте о физике.</p>
+      </div>
+      <h3>Ещё из моего списка potom.md</h3>
+      <ul>
+        <li>Остальные темы физики: электричество, термодинамика, оптика, импульс и новые симуляции к ним.</li>
+        <li>Перевод всего текста сайта о Третьяковке на английский, а не только заголовков и меню.</li>
+        <li>Надпись «Ничего не найдено» в поиске на сайте о Третьяковке.</li>
+        <li>Картины в папке сайта, чтобы он работал без интернета.</li>
+      </ul>
+      <p class="tihiy">Каждая идея начнётся так же: задание, предикаты, проверка.</p>
+    </div>
+  </section>
+
+  <!-- Слайд 12. Спасибо за внимание -->
+  <section class="slayd">
+    <div>
+      <p class="metka">Конец</p>
+      <h1>Спасибо за внимание</h1>
+      <p class="nik">Ник: <b>syas456</b></p>
+      <div class="knopki">
+        <a class="knopka" href="https://paksv84.github.io/game_history/" target="_blank" rel="noopener">Сайт об играх</a>
+        <a class="knopka" href="https://paksv84.github.io/game_history/tretyakovka/" target="_blank" rel="noopener">Сайт о Третьяковке</a>
+        <a class="knopka" href="https://paksv84.github.io/game_history/fizika/" target="_blank" rel="noopener">Сайт о физике</a>
+        <a class="knopka" href="https://github.com/paksv84/game_history" target="_blank" rel="noopener">Репозиторий на GitHub</a>
+      </div>
+      <p class="tihiy">Готов ответить на вопросы.</p>
     </div>
   </section>
 
