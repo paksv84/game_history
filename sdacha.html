@@ -119,7 +119,7 @@
         <a class="knopka" href="https://paksv84.github.io/game_history/fizika/">Сайт о физике</a>
         <a class="knopka" href="https://github.com/paksv84/game_history">Репозиторий на GitHub</a>
       </div>
-      <p class="tihiy">Листать: стрелки на клавиатуре, кнопки и точки внизу или пальцем.</p>
+      <p class="tihiy">Листать: стрелки на клавиатуре, кнопки и точки внизу или пальцем. На весь экран: клавиша F или кнопка ⛶ внизу.</p>
     </div>
   </section>
 
@@ -384,6 +384,7 @@
   <div class="tochki" id="tochki"></div>
   <button type="button" class="strelka" id="vpered" aria-label="Следующий слайд">›</button>
   <span class="schet" id="schet"></span>
+  <button type="button" class="strelka" id="ekran" aria-label="На весь экран" title="На весь экран (клавиша F)">⛶</button>
 </nav>
 
 <script>
@@ -431,7 +432,28 @@
     if (e.key === 'Home') { e.preventDefault(); pereyti(0); }
     if (e.key === 'End') { e.preventDefault(); pereyti(vsego - 1); }
   });
+  // На весь экран: браузер прячет свою верхнюю часть и панель задач.
+  // Второе нажатие или клавиша Esc возвращает обычный вид.
+  const ekran = document.getElementById('ekran');
+  function naVesEkran() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else {
+      document.documentElement.requestFullscreen();
+    }
+  }
+  if (document.documentElement.requestFullscreen) {
+    ekran.addEventListener('click', naVesEkran);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') { naVesEkran(); }
+    });
+  } else {
+    ekran.hidden = true; // на айфоне браузер так не умеет — кнопку не показываем
+  }
+
   lenta.addEventListener('scroll', pokazat);
+  // После смены размера экрана лента может встать между слайдами — возвращаем её на место.
+  window.addEventListener('resize', () => lenta.scrollTo({ left: nomer() * lenta.clientWidth }));
   pokazat();
 </script>
 </body>
